@@ -16,7 +16,7 @@ func CheckSMCOption(tcp *layers.TCP) bool {
 	for _, opt := range tcp.Options {
 		if opt.OptionType == 254 &&
 			opt.OptionLength == 6 &&
-			bytes.Compare(opt.OptionData, SMCOption) == 0 {
+			bytes.Equal(opt.OptionData, SMCOption) {
 			return true
 		}
 	}
