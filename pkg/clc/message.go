@@ -1,3 +1,4 @@
+// Package clc contains CLC code.
 package clc
 
 import (
