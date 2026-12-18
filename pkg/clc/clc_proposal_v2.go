@@ -34,7 +34,7 @@ func (e *EID) String() string {
 	// trim trailing whitespace
 	s := bytes.TrimRight(e[:end], " ")
 
-	return fmt.Sprintf("%s", s)
+	return string(s)
 }
 
 // GIDEntry stores a SMC-D GID entry consisting of GID and VCHID
