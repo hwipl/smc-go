@@ -43,7 +43,13 @@ func TestPrintHTTP(t *testing.T) {
 	// get url with filled http buffer
 	url = fmt.Sprintf("http://localhost:%d/", port)
 	want = "hello world"
-	fmt.Fprint(&h.Buffer, want)
+	n, err := fmt.Fprint(&h.Buffer, want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n != len(want) {
+		t.Fatalf("n = %d, want %d", n, len(want))
+	}
 	got = getHTTPBody(url)
 	if got != want {
 		t.Errorf("got = %s; want %s", got, want)

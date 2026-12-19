@@ -18,14 +18,26 @@ func TestBuffer(t *testing.T) {
 
 	// test writing to empty buffer
 	want = []byte("hello world")
-	buf.Write(want)
+	n, err := buf.Write(want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n != len(want) {
+		t.Fatalf("n = %d, want %d", n, len(want))
+	}
 	got = buf.CopyBuffer().Bytes()
 	if !bytes.Equal(want, got) {
 		t.Errorf("buf = %s; want %s", got, want)
 	}
 
 	// test appending to buffer
-	buf.Write(want)
+	n, err = buf.Write(want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n != len(want) {
+		t.Fatalf("n = %d, want %d", n, len(want))
+	}
 	want = []byte("hello worldhello world")
 	got = buf.CopyBuffer().Bytes()
 	if !bytes.Equal(want, got) {
