@@ -44,7 +44,9 @@ func StartServer(address string) *Server {
 
 	// start listening
 	http.HandleFunc("/", handleRequest)
-	go http.Serve(listener, nil)
+	go func() {
+		_ = http.Serve(listener, nil)
+	}()
 
 	return &server
 }
