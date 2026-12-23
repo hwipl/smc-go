@@ -19,7 +19,7 @@ func getHTTPBody(url string) string {
 	if err != nil {
 		log.Fatal(err)
 	}
-	return fmt.Sprintf("%s", body)
+	return string(body)
 }
 
 func TestPrintHTTP(t *testing.T) {
