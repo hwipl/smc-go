@@ -1,3 +1,4 @@
+// Package http contains HTTP code.
 package http
 
 import (
