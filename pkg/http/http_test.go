@@ -58,10 +58,13 @@ func TestPrintHTTP(t *testing.T) {
 	// get url (two times) with wrong flush, should not change reply
 	url = fmt.Sprintf("http://localhost:%d/?flush=wrong", port)
 	want = "hello world"
-	got = getHTTPBody(url)
-	got = getHTTPBody(url)
-	if got != want {
-		t.Errorf("got = %s; want %s", got, want)
+	got1 := getHTTPBody(url)
+	if got1 != want {
+		t.Errorf("got = %s; want %s", got1, want)
+	}
+	got2 := getHTTPBody(url)
+	if got2 != got1 {
+		t.Errorf("got = %s; want %s", got2, got1)
 	}
 
 	// get url with flush
