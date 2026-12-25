@@ -1,3 +1,4 @@
+// Package llc contains LLC and CDC code.
 package llc
 
 const (
