@@ -36,7 +36,7 @@ func (d DelLinkRsnCode) String() string {
 	return fmt.Sprintf("%d (%s)", d, rsn)
 }
 
-// delteLink stores a LLC delete link message
+// DeleteLink stores a LLC delete link message
 type DeleteLink struct {
 	BaseMsg
 	res1    byte

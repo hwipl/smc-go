@@ -2,12 +2,14 @@
 package llc
 
 const (
-	// llc/cdc messages are 44 bytes long
-	// llc messages are 44 bytes long
+	// LLCMsgLen is the length of LLC messages in bytes.
 	LLCMsgLen = 44
+	// CDCMsgLen is the length of CDC messages in bytes.
 	CDCMsgLen = 44
+)
 
-	// LLC message types
+// LLC message types
+const (
 	TypeConfirmLink     = 1
 	TypeAddLink         = 2
 	TypeAddLinkCont     = 3
