@@ -1,3 +1,4 @@
+// Package roce contains ROCE code.
 package roce
 
 import "github.com/hwipl/smc-go/pkg/llc"
