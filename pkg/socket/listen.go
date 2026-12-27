@@ -17,7 +17,7 @@ func Listen(address string) (net.Listener, error) {
 	// construct socket address from address
 	typ, sockaddr := createSockaddr(address)
 	if typ == "err" {
-		return l, fmt.Errorf("Error parsing IP")
+		return l, fmt.Errorf("error parsing IP")
 	}
 
 	// create socket

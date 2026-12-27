@@ -17,7 +17,7 @@ func Dial(address string) (net.Conn, error) {
 	// construct socket address from address
 	typ, sockaddr := createSockaddr(address)
 	if typ == "err" {
-		return conn, fmt.Errorf("Error parsing IP")
+		return conn, fmt.Errorf("error parsing IP")
 	}
 
 	// create socket
