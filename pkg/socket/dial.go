@@ -32,7 +32,7 @@ func Dial(address string) (net.Conn, error) {
 	if err != nil {
 		return conn, err
 	}
-	defer unix.Close(fd)
+	defer func() { _ = unix.Close(fd) }()
 
 	// connect to server
 	err = unix.Connect(fd, sockaddr)

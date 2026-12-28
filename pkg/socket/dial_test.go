@@ -30,9 +30,15 @@ func TestDialHostname(t *testing.T) {
 	if got != want {
 		t.Errorf("RemoteAddr() = %s; want %s", got, want)
 	}
-	cc.Close()
-	cs.Close()
-	l.Close()
+	if err := cc.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := cs.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestDialIPv6Zone(t *testing.T) {
@@ -59,9 +65,15 @@ func TestDialIPv6Zone(t *testing.T) {
 	if got != want {
 		t.Errorf("RemoteAddr() = %s; want %s", got, want)
 	}
-	cc.Close()
-	cs.Close()
-	l.Close()
+	if err := cc.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := cs.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestDialNoHost(t *testing.T) {
@@ -88,9 +100,15 @@ func TestDialNoHost(t *testing.T) {
 	if got != want {
 		t.Errorf("RemoteAddr() = %s; want %s", got, want)
 	}
-	cc.Close()
-	cs.Close()
-	l.Close()
+	if err := cc.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := cs.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestDialServiceName(t *testing.T) {
@@ -117,9 +135,15 @@ func TestDialServiceName(t *testing.T) {
 	if got != want {
 		t.Errorf("RemoteAddr() = %s; want %s", got, want)
 	}
-	cc.Close()
-	cs.Close()
-	l.Close()
+	if err := cc.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := cs.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestDial(t *testing.T) {
@@ -146,9 +170,15 @@ func TestDial(t *testing.T) {
 	if got != want {
 		t.Errorf("RemoteAddr() = %s; want %s", got, want)
 	}
-	cc.Close()
-	cs.Close()
-	l.Close()
+	if err := cc.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := cs.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 
 	// test ipv6
 	l, err = Listen("[::1]:0")
@@ -168,7 +198,13 @@ func TestDial(t *testing.T) {
 	if got != want {
 		t.Errorf("RemoteAddr() = %s; want %s", got, want)
 	}
-	cc.Close()
-	cs.Close()
-	l.Close()
+	if err := cc.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := cs.Close(); err != nil {
+		log.Print(err)
+	}
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
