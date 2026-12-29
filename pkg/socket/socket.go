@@ -1,3 +1,4 @@
+// Package socket contains socket code.
 package socket
 
 import (
