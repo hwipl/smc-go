@@ -31,7 +31,7 @@ func Listen(address string) (net.Listener, error) {
 	if err != nil {
 		return l, err
 	}
-	defer unix.Close(fd)
+	defer func() { _ = unix.Close(fd) }()
 
 	// bind socket address
 	err = unix.Bind(fd, sockaddr)

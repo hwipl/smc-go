@@ -24,7 +24,9 @@ func TestListenSpecificIPv4(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListenSpecificAllIPv4(t *testing.T) {
@@ -42,7 +44,9 @@ func TestListenSpecificAllIPv4(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListenSpecificIPv6(t *testing.T) {
@@ -60,7 +64,9 @@ func TestListenSpecificIPv6(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListenSpecificAllIPv6(t *testing.T) {
@@ -78,7 +84,9 @@ func TestListenSpecificAllIPv6(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListenHostname(t *testing.T) {
@@ -97,7 +105,9 @@ func TestListenHostname(t *testing.T) {
 	if got != want4 && got != want6 {
 		t.Errorf("Addr() = %s; want %s or %s", got, want4, want6)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListenIPv6Zone(t *testing.T) {
@@ -115,7 +125,9 @@ func TestListenIPv6Zone(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListenNoHost(t *testing.T) {
@@ -134,7 +146,9 @@ func TestListenNoHost(t *testing.T) {
 	if got != want4 && got != want6 {
 		t.Errorf("Addr() = %s; want %s or %s", got, want4, want6)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListenNoPort(t *testing.T) {
@@ -152,7 +166,9 @@ func TestListenNoPort(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListenNoHostNoPort(t *testing.T) {
@@ -170,7 +186,9 @@ func TestListenNoHostNoPort(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListenServiceNameIPv4(t *testing.T) {
@@ -188,7 +206,9 @@ func TestListenServiceNameIPv4(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListenServiceNameIPv6(t *testing.T) {
@@ -206,7 +226,9 @@ func TestListenServiceNameIPv6(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
 
 func TestListen(t *testing.T) {
@@ -224,7 +246,9 @@ func TestListen(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 
 	// test all ips, random port, ipv4
 	l, err = Listen("0.0.0.0:0")
@@ -236,7 +260,9 @@ func TestListen(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 
 	// test specific ip, random port, ipv6
 	l, err = Listen("[::1]:0")
@@ -248,7 +274,9 @@ func TestListen(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 
 	// test all ips, random port, ipv6
 	l, err = Listen("[::]:0")
@@ -260,5 +288,7 @@ func TestListen(t *testing.T) {
 	if got != want {
 		t.Errorf("Addr() = %s; want %s", got, want)
 	}
-	l.Close()
+	if err := l.Close(); err != nil {
+		log.Print(err)
+	}
 }
